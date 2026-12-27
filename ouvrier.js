@@ -1,6 +1,6 @@
 import { loadPyodide } from './python/pyodide.mjs';
 
-const TOTAL = +'15285598', vrai = self.fetch.bind(self); let recus = 0, dit = 0;
+const TOTAL = +'15285855', vrai = self.fetch.bind(self); let recus = 0, dit = 0;
 self.fetch = async (...a) => {
   const r = await vrai(...a);
   if (r.ok && r.body) (async () => {
