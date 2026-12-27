@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="clair">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-jSGWapMw6bPrjGHRDoH83Bb+i78WLmoQLStkOccEWnQ=' 'sha256-1fnL/Gi6dST1D00365bBkgoheskrXpX4vJ3U50VeMFc='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; media-src 'self' blob:; object-src 'self' blob:; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Kca0rIE4agQV1KP7ZUT4xz0+XH21iWd33q8MdiFAZu8=' 'sha256-0QRzQ+l6CgbQ+LNmLQc0udP5Xuzwnr9xeOAxYPSLLrw='; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; media-src 'self' blob:; object-src 'self' blob:; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
@@ -69,7 +69,8 @@ a{color:var(--accent)}
 #bas{display:none}
 #vue{overflow-y:auto;min-width:0;padding:22px 26px calc(40px + env(safe-area-inset-bottom));overscroll-behavior:contain;scrollbar-gutter:stable}
 .corps{max-width:1240px;margin:0 auto}
-.corps.etroit>*,.lim{max-width:860px}  #coupure{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:var(--al-d);color:var(--al);padding:7px 14px;border-radius:20px;font-weight:620;font-size:13.5px;box-shadow:var(--ombre);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.corps.etroit>*,.lim{max-width:860px}  #coupure{order:-1;flex:none;background:var(--al-d);color:var(--al);padding:max(6px,env(safe-area-inset-top)) 14px 6px;font-weight:620;font-size:13.5px;line-height:1.35;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+@media screen{body:has(#coupure:not([hidden])){display:flex;flex-direction:column}body:has(#coupure:not([hidden]))>#app{flex:1;height:auto;min-height:0}}
 
 .entete{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px;min-height:var(--h)}
 .entete h1{font-size:25px;font-weight:720;letter-spacing:-.02em;line-height:1.15;margin-right:auto;text-wrap:balance}
@@ -128,6 +129,8 @@ button.ligne:hover b,a.ligne:hover b{color:var(--accent)}
 .vide{padding:26px 14px;text-align:center;color:var(--gris)}
 .vide .btn{margin-top:12px}.vide .btn:not(.p){color:var(--encre)}
 .note{background:var(--creux);border-radius:10px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.cle{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:4px 16px;background:var(--creux);border-radius:12px;padding:16px;font:620 22px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em;user-select:all;-webkit-user-select:all}.cle.seul{display:block;text-align:center;font-size:27px;margin:10px 0 4px}
+.etapes{margin:0 0 14px;padding-left:22px;display:grid;gap:12px}
 .note.al{background:var(--al-d)}.note.da{background:var(--da-d)}.note.ok{background:var(--ok-d)}
 .etat{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:620;background:var(--creux);color:var(--gris);white-space:nowrap}
 .etat.ok{background:var(--ok-d);color:var(--ok)}.etat.al{background:var(--al-d);color:var(--al)}.etat.da{background:var(--da-d);color:var(--da)}.etat.ac{background:var(--doux);color:var(--accent)}
@@ -403,7 +406,7 @@ const MOTEUR = new Promise(ok => PRET = ok);
 
   function lancer(neuf) {
     ecran.classList.remove('arret'); $c('button').hidden = true;
-    ouvrier = new Worker('ouvrier.js?v=6a944747e5dc', { type: 'module' });
+    ouvrier = new Worker('ouvrier.js?v=dbb23049203c', { type: 'module' });
     ouvrier.onerror = () => montrer('La démo ne démarre pas. Il faut un navigateur récent et une connexion pour le premier chargement.', 'Réessayer', () => location.reload());
     ouvrier.onmessage = ({ data: d }) => {
       if (d.n) { const f = attente.get(d.n); attente.delete(d.n); return f?.(d) }
@@ -413,7 +416,7 @@ const MOTEUR = new Promise(ok => PRET = ok);
       if (d.plein) return MOTEUR.then(() => dire("Ce navigateur ne garde pas la démo : elle repartira de zéro à la prochaine visite.", 'da'));
       if (d.panne) { console.error(d.panne); montrer('La démo ne démarre pas sur cet appareil. Il faut un navigateur récent (moins de deux ans).', 'Réessayer', () => location.reload()) }
     };
-    ouvrier.postMessage({ metier: DEMO, version: '27/12/2026 15:36', neuf: !!neuf });
+    ouvrier.postMessage({ metier: DEMO, version: '27/12/2026 20:13', neuf: !!neuf });
   }
   function prendre(force) {
     if (!navigator.locks) return lancer();
@@ -470,7 +473,7 @@ const MOTEUR = new Promise(ok => PRET = ok);
 <div id="toasts" popover="manual"></div>
 <div id="bulle" hidden></div>
 <div id="papier"></div>
-<script>const VERSION = '27/12/2026 15:36';
+<script>const VERSION = '27/12/2026 20:13';
 const ICONES = {"accueil": "<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/> <path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "achats": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M15 18H9\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>", "afaire": "<circle cx=\"12\" cy=\"12\" r=\"10\"/>", "aide": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/> <path d=\"M12 17h.01\"/>", "ajoutclient": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\" /> <circle cx=\"9\" cy=\"7\" r=\"4\" /> <line x1=\"19\" x2=\"19\" y1=\"8\" y2=\"14\" /> <line x1=\"22\" x2=\"16\" y1=\"11\" y2=\"11\" />", "alerte": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/> <path d=\"M12 9v4\"/> <path d=\"M12 17h.01\"/>", "argent": "<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/> <path d=\"M6 12h.01M18 12h.01\"/>", "atelier": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\" />", "auto": "<path d=\"M12 8a2.83 2.83 0 0 0 4 4 4 4 0 1 1-4-4\" /> <path d=\"M12 2v2\" /> <path d=\"M12 20v2\" /> <path d=\"m4.9 4.9 1.4 1.4\" /> <path d=\"m17.7 17.7 1.4 1.4\" /> <path d=\"M2 12h2\" /> <path d=\"M20 12h2\" /> <path d=\"m6.3 17.7-1.4 1.4\" /> <path d=\"m19.1 4.9-1.4 1.4\" />", "autres": "<circle cx=\"12\" cy=\"12\" r=\"1\" /> <circle cx=\"19\" cy=\"12\" r=\"1\" /> <circle cx=\"5\" cy=\"12\" r=\"1\" />", "baisse": "<polyline points=\"22 17 13.5 8.5 8.5 13.5 2 7\"/> <polyline points=\"16 17 22 17 22 11\"/>", "balance": "<path d=\"m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/> <path d=\"m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z\"/> <path d=\"M7 21h10\"/> <path d=\"M12 3v18\"/> <path d=\"M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2\"/>", "bas": "<path d=\"m6 9 6 6 6-6\"/>", "cadeau": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/> <path d=\"M12 8v13\"/> <path d=\"M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7\"/> <path d=\"M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5\"/>", "cadenas": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "caisse": "<path d=\"m15 11-1 9\"/> <path d=\"m19 11-4-7\"/> <path d=\"M2 11h20\"/> <path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/> <path d=\"M4.5 15.5h15\"/> <path d=\"m5 11 4-7\"/> <path d=\"m9 11 1 9\"/>", "carte": "<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/> <line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/>", "chiffres": "<line x1=\"18\" x2=\"18\" y1=\"20\" y2=\"10\" /> <line x1=\"12\" x2=\"12\" y1=\"20\" y2=\"4\" /> <line x1=\"6\" x2=\"6\" y1=\"20\" y2=\"14\" />", "clients": "<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/> <path d=\"M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66\"/> <path d=\"m18 15-2-2\"/> <path d=\"m15 18-2-2\"/>", "coffre": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/> <path d=\"m7.9 7.9 2.7 2.7\"/> <circle cx=\"16.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/> <path d=\"m13.4 10.6 2.7-2.7\"/> <circle cx=\"7.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\"/> <path d=\"m7.9 16.1 2.7-2.7\"/> <circle cx=\"16.5\" cy=\"16.5\" r=\".5\" fill=\"currentColor\"/> <path d=\"m13.4 13.4 2.7 2.7\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>", "conges": "<path d=\"M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4\" /> <path d=\"M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3\" /> <path d=\"M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35\" /> <path d=\"M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14\" />", "copier": "<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>", "corbeille": "<path d=\"M3 6h18\"/> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"/> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"/>", "crayon": "<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/> <path d=\"m15 5 4 4\"/>", "devis": "<path d=\"m18 5-2.414-2.414A2 2 0 0 0 14.172 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2\" /> <path d=\"M21.378 12.626a1 1 0 0 0-3.004-3.004l-4.01 4.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" /> <path d=\"M8 18h1\" />", "dlc": "<path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/> <path d=\"M16 2v4\"/> <path d=\"M8 2v4\"/> <path d=\"M3 10h5\"/> <path d=\"M17.5 17.5 16 16.3V14\"/> <circle cx=\"16\" cy=\"16\" r=\"6\"/>", "droite": "<path d=\"m9 18 6-6-6-6\"/>", "eco": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/> <path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>", "envoyer": "<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/> <path d=\"m21.854 2.147-10.94 10.939\"/>", "equipe": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/> <circle cx=\"9\" cy=\"7\" r=\"4\"/> <path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/> <path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>", "etiquette": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>", "etoile": "<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>", "fait": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"m9 12 2 2 4-4\"/>", "fichier": "<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/> <path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/> <path d=\"M10 9H8\"/> <path d=\"M16 13H8\"/> <path d=\"M16 17H8\"/>", "filtre": "<path d=\"M3 6h18\"/> <path d=\"M7 12h10\"/> <path d=\"M10 18h4\"/>", "gauche": "<path d=\"m15 18-6-6 6-6\"/>", "gerant": "<path d=\"M12 12h.01\" /> <path d=\"M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2\" /> <path d=\"M22 13a18.15 18.15 0 0 1-20 0\" /> <rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\" />", "grille": "<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/> <rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>", "historique": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/> <path d=\"M3 3v5h5\"/> <path d=\"M12 7v5l4 2\"/>", "horaire": "<path d=\"M8 2v4\"/> <path d=\"M16 2v4\"/> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/> <path d=\"M3 10h18\"/> <path d=\"m9 16 2 2 4-4\"/>", "horloge": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <polyline points=\"12 6 12 12 16 14\"/>", "hors": "<path d=\"M12 20h.01\"/> <path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/> <path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/> <path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/> <path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/> <path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/> <path d=\"m2 2 20 20\"/>", "importer": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/> <polyline points=\"17 8 12 3 7 8\"/> <line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/>", "imprimer": "<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/> <path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/> <rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>", "inventaire": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/> <path d=\"M12 11h4\"/> <path d=\"M12 16h4\"/> <path d=\"M8 11h.01\"/> <path d=\"M8 16h.01\"/>", "lecture": "<polygon points=\"6 3 20 12 6 21 6 3\"/>", "lieu": "<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/> <circle cx=\"12\" cy=\"10\" r=\"3\"/>", "lune": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "magasin": "<path d=\"m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7\"/> <path d=\"M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8\"/> <path d=\"M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4\"/> <path d=\"M2 7h20\"/> <path d=\"M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7\"/>", "mail": "<rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/> <path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/>", "menu": "<line x1=\"4\" x2=\"20\" y1=\"12\" y2=\"12\"/> <line x1=\"4\" x2=\"20\" y1=\"6\" y2=\"6\"/> <line x1=\"4\" x2=\"20\" y1=\"18\" y2=\"18\"/>", "messages": "<path d=\"m3 11 18-5v12L3 14v-3z\"/> <path d=\"M11.6 16.8a3 3 0 1 1-5.8-1.6\"/>", "modules": "<rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\" /> <path d=\"M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3\" />", "moins": "<path d=\"M5 12h14\"/>", "oeil": "<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "ok": "<path d=\"M20 6 9 17l-5-5\"/>", "pause": "<rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/> <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\"/>", "pertes": "<path d=\"M3 6h18\"/> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\"/> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\"/>", "planning": "<path d=\"M8 2v4\"/> <path d=\"M16 2v4\"/> <rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/> <path d=\"M3 10h18\"/> <path d=\"M8 14h.01\"/> <path d=\"M12 14h.01\"/> <path d=\"M16 14h.01\"/> <path d=\"M8 18h.01\"/> <path d=\"M12 18h.01\"/> <path d=\"M16 18h.01\"/>", "plus": "<path d=\"M5 12h14\"/> <path d=\"M12 5v14\"/>", "pointage": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/> <circle cx=\"12\" cy=\"14\" r=\"8\"/>", "poste": "<path d=\"M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8\"/> <path d=\"M10 19v-3.96 3.15\"/> <path d=\"M7 19h5\"/> <rect width=\"6\" height=\"10\" x=\"16\" y=\"12\" rx=\"2\"/>", "produits": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/> <path d=\"M12 22V12\"/> <path d=\"m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7\"/> <path d=\"m7.5 4.27 9 5.15\"/>", "promos": "<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/> <path d=\"m15 9-6 6\"/> <path d=\"M9 9h.01\"/> <path d=\"M15 15h.01\"/>", "recherche": "<circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/>", "reglages": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>", "retour": "<path d=\"M9 14 4 9l5-5\"/> <path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>", "retourvente": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/> <path d=\"M14 8H8\"/> <path d=\"M16 12H8\"/> <path d=\"M13 16H8\"/>", "scan": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/> <path d=\"M8 7v10\"/> <path d=\"M12 7v10\"/> <path d=\"M17 7v10\"/>", "soleil": "<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M12 2v2\"/> <path d=\"M12 20v2\"/> <path d=\"m4.93 4.93 1.41 1.41\"/> <path d=\"m17.66 17.66 1.41 1.41\"/> <path d=\"M2 12h2\"/> <path d=\"M20 12h2\"/> <path d=\"m6.34 17.66-1.41 1.41\"/> <path d=\"m19.07 4.93-1.41 1.41\"/>", "sortie": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/> <polyline points=\"16 17 21 12 16 7\"/> <line x1=\"21\" x2=\"9\" y1=\"12\" y2=\"12\"/>", "stock": "<path d=\"M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z\"/> <path d=\"m7 16.5-4.74-2.85\"/> <path d=\"m7 16.5 5-3\"/> <path d=\"M7 16.5v5.17\"/> <path d=\"M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z\"/> <path d=\"m17 16.5-5-3\"/> <path d=\"m17 16.5 4.74-2.85\"/> <path d=\"M17 16.5v5.17\"/> <path d=\"M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z\"/> <path d=\"M12 8 7.26 5.15\"/> <path d=\"m12 8 4.74-2.85\"/> <path d=\"M12 13.5V8\"/>", "synchro": "<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/> <path d=\"M21 3v5h-5\"/> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/> <path d=\"M8 16H3v5\"/>", "taches": "<path d=\"m3 17 2 2 4-4\"/> <path d=\"m3 7 2 2 4-4\"/> <path d=\"M13 6h8\"/> <path d=\"M13 12h8\"/> <path d=\"M13 18h8\"/>", "tel": "<path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/>", "telecharger": "<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/> <polyline points=\"7 10 12 15 17 10\"/> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/>", "tendance": "<polyline points=\"22 7 13.5 15.5 8.5 10.5 2 17\"/> <polyline points=\"16 7 22 7 22 13\"/>", "titres": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/> <path d=\"M7 2v20\"/> <path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>", "utilisateur": "<path d=\"M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2\"/> <circle cx=\"12\" cy=\"7\" r=\"4\"/>", "ventes": "<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/> <path d=\"M18 17V9\"/> <path d=\"M13 17V5\"/> <path d=\"M8 17v-3\"/>", "virement": "<path d=\"M3 22h18\"/> <path d=\"M6 18v-7\"/> <path d=\"M10 18v-7\"/> <path d=\"M14 18v-7\"/> <path d=\"M18 18v-7\"/> <path d=\"M12 2l8 5H4z\"/>", "x": "<path d=\"M18 6 6 18\"/> <path d=\"m6 6 12 12\"/>"};
 'use strict';
 class Brut { constructor(s) { this.s = s } toString() { return this.s } }
@@ -604,32 +607,34 @@ const arrondi5 = n => div(n, 5) * 5;
 
 class Souci extends Error { constructor(m, st, code, d) { super(m); this.statut = st; this.code = code; this.d = d } }
 async function api(m, url, corps, delai = 25000) {
-  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), delai), fd = corps instanceof FormData;
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), S.ligne ? delai : Math.min(delai, 8000)), fd = corps instanceof FormData;
   let r, d = null;
   try {
     r = await fetch('/api' + url, { method: m, signal: ctl.signal, credentials: 'same-origin', headers: { 'X-SL': '1', ...(corps && !fd ? { 'Content-Type': 'application/json' } : {}) }, body: corps ? fd ? corps : JSON.stringify(corps) : undefined });
     if (r.status >= 502) throw 0;
     try { d = await r.json() } catch (e) { if (r.ok || e.name === 'AbortError') throw e }
-  } catch { surLigne(false); throw new Souci('Le serveur ne répond pas. Vérifiez le Wi-Fi, puis réessayez.', 0, 'reseau') }
+  } catch { surLigne(false); throw new Souci(m === 'GET' ? 'Le serveur ne répond pas. Vérifiez la connexion.' : "Pas de connexion : l'enregistrement n'est pas passé. Réessayez au retour du réseau.", 0, 'reseau') }
   finally { clearTimeout(t) }
   surLigne(true);
   if (!r.ok) {
     if (r.status === 401 && S.moi) demarrer();
     throw new Souci(d?.erreur || `Erreur ${r.status}`, r.status, d?.code, d);
   }
+  if (m !== 'GET' && /^\/(clients|devis|reparations|factures|modeles)/.test(url)) { clearTimeout(aPrendre); aPrendre = setTimeout(prendreCopie, 3000) }
   return d;
 }
-const GET = u => api('GET', u), POST = (u, c = {}) => api('POST', u, c), PUT = (u, c) => api('PUT', u, c), DEL = u => api('DELETE', u);
+const POST = (u, c = {}) => api('POST', u, c), PUT = (u, c) => api('PUT', u, c), DEL = u => api('DELETE', u);
 const params = o => '?' + new URLSearchParams(Object.entries(o).filter(([, v]) => v != null && v !== ''));
 function surLigne(oui) {
   if (S.ligne === oui) return; S.ligne = oui; bandeauLigne();
-  if (oui) viderFile();
+  if (oui) { S.perime = true; viderFile(); setTimeout(renouer) }
 }
 function bandeauLigne() {
   const f = file().length, b = $('#coupure');
   b.hidden = S.ligne && !f;
-  if (!b.hidden) b.innerHTML = enHtml(h`${ico(S.ligne ? 'synchro' : 'hors', 's')}${S.ligne ? pl(f, 'ticket') + ' à envoyer' : 'Hors ligne' + (f ? ` · ${pl(f, 'ticket')} en attente` : '')}`);
+  if (!b.hidden) b.innerHTML = enHtml(h`${ico(S.ligne ? 'synchro' : 'hors', 's')}${S.ligne ? pl(f, 'ticket') + ' à envoyer' : 'Hors ligne' + (S.copieLe ? ` · ${dateCopie(S.copieLe)}` : '') + (f ? ` · ${pl(f, 'ticket')} en attente` : '')}`);
 }
+const exigerLigne = () => { if (!S.ligne) throw new Souci('Hors ligne : ce document se prépare sur le serveur. Réessayez au retour du réseau.', 0, 'reseau') };
 function preparerPdf(url, nom) {
   const p = { url: '/api' + url, nom: nom + '.pdf', fichier: null };
   if (navigator.canShare && matchMedia('(pointer:coarse)').matches) fetch(p.url, { credentials: 'same-origin' }).then(r => r.ok ? r.blob() : null).then(b => { if (b) p.fichier = new File([b], p.nom, { type: 'application/pdf' }) }).catch(() => {});
@@ -640,14 +645,98 @@ async function partagerPdf(p, titre, texte) {
   try { await navigator.share({ files: [p.fichier], title: titre, text: texte }) } catch (e) { if (e.name !== 'AbortError') throw new Souci("Le partage n'a pas marché. Ouvrez le PDF, puis enregistrez-le.") }
   return true;
 }
-const ouvrirPdf = async p => { if (navigator.standalone && await partagerPdf(p)) return; open(p.url, '_blank') };
+const ouvrirPdf = async p => { exigerLigne(); if (navigator.standalone && await partagerPdf(p)) return; open(p.url, '_blank') };
 async function envoyerPdf(p, { email, sujet, texte }) {
+  exigerLigne();
   if (await partagerPdf(p, sujet, texte)) return;
   const a = document.createElement('a'); a.href = p.url; a.download = p.nom; document.body.append(a); a.click(); a.remove();
   ecrireMail(email, sujet, texte); dire('Le PDF est enregistré : joignez-le au message');
 }
 const ecrireMail = (email, sujet, texte) => { const a = document.createElement('a'); a.href = `mailto:${email || ''}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(texte)}`; a.click() };
-const telecharger = url => { const a = document.createElement('a'); a.href = '/api' + url; a.download = ''; document.body.append(a); a.click(); a.remove() };
+const telecharger = url => { exigerLigne(); const a = document.createElement('a'); a.href = '/api' + url; a.download = ''; document.body.append(a); a.click(); a.remove() };
+
+const GARDER = false;
+const VIE_COPIE = 14 * 864e5, FRAICHEUR = 3e5;
+const DANS_COPIE = /^\/(clients|devis|reparations|factures|agenda|modeles|lots|messages|taches|moi\/horaire|utilisateurs\?court=1)/, GARDEES = /^\/(accueil|produits\/|promos)/;
+const coffre = (() => {
+  let base = null;
+  const ouverte = () => base ||= new Promise((ok, non) => { const r = indexedDB.open('storeline', 1); r.onupgradeneeded = () => r.result.createObjectStore('copie'); r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result) }; r.onerror = () => non(r.error); r.onblocked = () => non(r.error) });
+  const faire = async (mode, f) => {
+    if (GARDER) for (let i = 0; i < 2; i++) {
+      try { const b = await ouverte(); return await new Promise((ok, non) => { const t = b.transaction('copie', mode), r = f(t.objectStore('copie')); t.oncomplete = () => ok(r?.result ?? true); t.onerror = t.onabort = () => non(t.error) }) }
+      catch { base = null }
+    }
+    return null;
+  };
+  return {
+    lire: async k => { const v = await faire('readonly', s => s.get(k)); return v === true ? null : v }, ecrire: (k, v) => faire('readwrite', s => s.put(v, k)), vider: () => faire('readwrite', s => s.clear()),
+    poser: (v, reponses, debut) => faire('readwrite', s => {
+      s.put(reponses, 'copie'); s.put(v, 'v'); const c = s.openCursor(IDBKeyRange.bound('vu:', 'vu:~'));
+      c.onsuccess = () => { const x = c.result; if (!x) return; if (x.value.le < (DANS_COPIE.test(x.key.slice(3)) ? debut : Date.now() - VIE_COPIE)) x.delete(); x.continue() };
+    })
+  };
+})();
+const dateCopie = ms => { const t = new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString(); return t.slice(0, 10) === auj() ? 'données de ' + hm(t) : `données du ${jourC(t.slice(0, 10))} à ${hm(t)}` };
+const quiSuisJe = () => [S.moi.id, S.moi.role, ...S.moi.droits, ...S.reg.modules].join();
+let copie = null, prise = null, aPrendre = 0;
+const oublierCopie = () => { copie = null; memo.ecrire('copie', null); return coffre.vider() };
+function prendreCopie() {
+  if (!GARDER || !S.moi || !S.ligne || memo.lire('sans_copie')) return;
+  return prise ||= (async () => {
+    const qui = quiSuisJe(), le = Date.now(), v = await coffre.lire('v'), r = await api('GET', '/copie' + params({ v }), null, 60000);
+    if (!S.moi || quiSuisJe() !== qui || memo.lire('sans_copie') || !r.meme && !await coffre.poser(r.v, r.reponses, le)) return;
+    copie = null; memo.ecrire('copie', { qui, le, pris: le, tour: r.tour });
+    if (matchMedia('(display-mode:standalone)').matches) navigator.storage?.persist?.();
+  })().catch(() => { }).finally(() => prise = null);
+}
+function suivreCopie(tour) {
+  const e = memo.lire('copie');
+  if (e?.tour === tour) memo.ecrire('copie', { ...e, le: Date.now() }); else if (!e?.pris || Date.now() - e.pris > FRAICHEUR) prendreCopie();
+}
+function deduire(r, u) {
+  if (r[u] && !/^\/(clients\/|agenda)/.test(u)) return r[u];
+  const [ch, qs] = u.split('?'), q = new URLSearchParams(qs), [, f, id] = ch.split('/'), m = norme(q.get('q') || ''), a = (...x) => !m || norme(x.filter(Boolean).join(' ')).includes(m);
+  if (f === 'clients' && r['/clients']) {
+    if (!id) return r['/clients'].filter(k => a(k.prenom, k.nom, k.code, k.tel, k.email, k.societe)).slice(0, 300);
+    const k = r['/clients'].find(x => x.id === +id); return k && { ...k, mouvements: [], favoris: [], ...r[ch] };
+  }
+  if (f === 'reparations' && !id && r[ch]) { const t = r['/reparations?tout=1']; return { ...t, reparations: t.reparations.filter(x => a(x.appareil, x.modele, x.serie, x.client_prenom, x.client_nom, x.client_societe, x.client_tel, x.numero)) } }
+  if (f === 'factures' && !id && r[ch]) return { ...r[ch], factures: r[ch].factures.filter(x => (q.get('etat') !== 'dues' || ['apayer', 'retard'].includes(x.etat)) && a(x.numero, x.objet, x.client.prenom, x.client.nom, x.client.societe)) };
+  if (f === 'agenda' && r[ch]) { const x = r[ch], du = q.get('du'), au = q.get('au'); return du < x.du || au > x.au ? null : { ...x, rdv: x.rdv.filter(y => y.rdv_le >= du && y.rdv_le.slice(0, 10) <= au) } }
+  if (f === 'produits' && id && prod(id)) return { lots: (r['/lots'] || []).filter(x => x.produit_id === +id) };
+  return null;
+}
+const cleCopie = u => u.replace(/\?$/, ''), seGarde = u => GARDER && (DANS_COPIE.test(u) || GARDEES.test(u)) && !memo.lire('sans_copie');
+async function relire(u) {
+  u = cleCopie(u); const e = memo.lire('copie'), mini = Date.now() - VIE_COPIE; if (!S.moi || !seGarde(u) || e?.qui !== quiSuisJe()) return null;
+  copie ||= await coffre.lire('copie'); const vu = await coffre.lire('vu:' + u), c = copie && deduire(copie, u);
+  return structuredClone([vu, c && { le: e.le, corps: c }].filter(x => x && x.le > mini).sort((x, y) => y.le - x.le)[0] || null);
+}
+async function GET(u) {
+  const g = seGarde(u), garde = async () => { const c = await relire(u); if (c) { S.copieLe = Math.min(S.copieLe || c.le, c.le); bandeauLigne() } return c };
+  if (!S.ligne) { const c = await garde(); if (c) return c.corps }
+  try {
+    const r = await api('GET', u, null, !S.ligne ? 6000 : g ? 12000 : 25000);
+    if (g && !/[?&]q=/.test(u)) coffre.ecrire('vu:' + cleCopie(u), { le: Date.now(), corps: r });
+    return r;
+  } catch (e) {
+    if (e.code !== 'reseau') throw e;
+    const c = g && await garde(); if (c) return c.corps;
+    throw new Souci("Pas de connexion, et cette page n'est pas gardée sur l'appareil. Elle s'ouvrira toute seule au retour du réseau.", 0, 'reseau');
+  }
+}
+const enTrain = () => !!$('dialog[open]') || !!P?.occupe?.() || Date.now() - touche_ < 15000 && !!document.activeElement?.matches('input,textarea,select');
+let renoue = null;
+const renouer = () => renoue ||= (async () => {
+  if (document.hidden) return;
+  if (!S.ligne) await api('GET', '/sante', null, 5000);
+  if (!S.perime || enTrain()) return;
+  S.perime = false;
+  if (!S.frais) await demarrer(); else if (S.echec) await router(); else if (S.copieLe) { await rafraichir(); cadre() }
+})().catch(() => { }).finally(() => renoue = null);
+setInterval(renouer, 5000);
+for (const e of ['online', 'focus']) addEventListener(e, () => renouer());
+document.addEventListener('visibilitychange', () => renouer());
 
 const file = () => memo.lire('file', []);
 let vidage = null;
@@ -1002,6 +1091,7 @@ function cadre() {
   if (cadre.vu !== P?.cle) { cadre.vu = P?.cle; $('.menu [aria-current]')?.scrollIntoView({ block: 'nearest' }) }
   $('#bas').innerHTML = enHtml(h`${raccourcis().map(lien)}<button data-a="plus">${ico('menu')}Plus</button>`);
 }
+addEventListener('error', e => { if (e.target.matches?.('.logo img')) { const l = e.target.parentNode; l.classList.remove('a'); l.innerHTML = enHtml(ENSEIGNE) } }, true);
 const raccourcis = () => ['accueil', 'caisse', 'agenda', 'atelier', 'dlc', 'devis', ...(S.moi.role === 'employe' ? ['horaire', 'taches'] : ['ventes', 'planning']), 'produits', 'clients', 'pertes', 'aide'].map(k => PAGES[k]).filter(auMenu).slice(0, 4);
 function menuPlus() {
   ouvrir({
@@ -1010,11 +1100,13 @@ function menuPlus() {
   });
 }
 function monCompte() {
-  const m = S.moi;
-  formulaire({
+  const m = S.moi, garde = () => !memo.lire('sans_copie'), e = () => memo.lire('copie');
+  const bloc = () => h`<h3 class="titre">En cas de coupure</h3><p class="gris">${garde() ? `Cet appareil garde de quoi consulter vos pages sans connexion${e()?.le ? ` (${dateCopie(e().le)})` : ''}. La copie s'efface quand vous vous déconnectez.` : 'Cet appareil ne garde rien : sans connexion, les pages ne s\'ouvrent pas.'}</p><button type="button" class="btn s" style="margin-top:8px" data-a="garde">${garde() ? 'Ne rien garder ici' : 'Garder une copie'}</button>`;
+  const w = formulaire({
     titre: `${m.prenom} ${m.nom}`, sous: m.fonction, valider: 'Changer', champs: [
       { t: 'html', l: h`<p class="gris">${solo() && !S.session.poste ? 'Changez ici votre mot de passe.' : `Changez ici votre mot de passe ou votre code à chiffres. Le code ouvre votre session sur l'appareil du magasin${module_('pointage') ? ' et sert à pointer' : ''}.`}</p>` },
-      { n: 'actuel', l: 'Mot de passe actuel', t: 'mdp', ac: 'current-password', aide: 'Votre code, si vous n’avez pas encore de mot de passe' }, { n: 'mdp', l: 'Nouveau mot de passe', t: 'mdp', d: 2, aide: '10 caractères au moins', ac: 'new-password' }, (!solo() || S.session.poste) && { n: 'pin', l: 'Nouveau code', t: 'mdp', d: 2, aide: '4 à 8 chiffres', max: 8 }].filter(Boolean),
+      { n: 'actuel', l: 'Mot de passe actuel', t: 'mdp', ac: 'current-password', aide: 'Votre code, si vous n’avez pas encore de mot de passe' }, { n: 'mdp', l: 'Nouveau mot de passe', t: 'mdp', d: 2, aide: '10 caractères au moins', ac: 'new-password' }, (!solo() || S.session.poste) && { n: 'pin', l: 'Nouveau code', t: 'mdp', d: 2, aide: '4 à 8 chiffres', max: 8 }, GARDER && { t: 'html', n: 'copie', l: bloc }].filter(Boolean),
+    actions: { async garde() { const oui = garde(); memo.ecrire('sans_copie', oui || null); if (oui) await oublierCopie(); else { memo.ecrire('copie', { qui: quiSuisJe() }); await prendreCopie() } $('[data-champ=copie]', w.el).innerHTML = enHtml(bloc()) } },
     async envoyer(x) { await POST('/moi/acces', x); dire('Accès changés. Vos autres appareils sont déconnectés.') }
   });
 }
@@ -1030,7 +1122,7 @@ const aller = (...a) => { const u = '#/' + a.join('/'); if (location.hash === u)
 let tourRoute = 0;
 async function router() {
   if (!S.moi) return;
-  const n = ++tourRoute; let [cle, ...args] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent), p = PAGES[cle];
+  const n = ++tourRoute; S.copieLe = null; S.echec = false; let [cle, ...args] = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent), p = PAGES[cle];
   oublierMessages();
   if (!p || !visible(p)) {
     if (cle) history.replaceState(null, '', '#/accueil');
@@ -1041,12 +1133,12 @@ async function router() {
   const v = $('#vue'); v.scrollTop = 0;
   const att = setTimeout(() => { if (n === tourRoute) v.innerHTML = '<div class="vide">Chargement…</div>' }, 180);
   try { await p.charger?.(args); if (n === tourRoute) { clearTimeout(att); rendre(); p.pret?.() } }
-  catch (e) { if (n === tourRoute) { clearTimeout(att); if (!(e instanceof Souci)) console.error(e); v.innerHTML = enHtml(vide(e instanceof Souci ? e.message : "Cette page n'a pas pu s'afficher.", h`<button class="btn" data-a="_recharger">Réessayer</button>`)) } }
-  finally { clearTimeout(att) }
+  catch (e) { if (n === tourRoute) { clearTimeout(att); S.echec = true; if (!(e instanceof Souci)) console.error(e); v.innerHTML = enHtml(vide(e instanceof Souci ? e.message : "Cette page n'a pas pu s'afficher.", h`<button class="btn" data-a="_recharger">Réessayer</button>`)) } }
+  finally { clearTimeout(att); bandeauLigne() }
 }
 COMMUNES._recharger = () => router();
 addEventListener('hashchange', router);
-const rafraichir = async () => { const p = P; await p.charger?.(S.args); if (P === p) rendre() };
+const rafraichir = async () => { const p = P; S.copieLe = null; await p.charger?.(S.args); if (P === p) rendre(); bandeauLigne() };
 
 let touche_ = Date.now();
 for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => touche_ = Date.now(), true);
@@ -1060,6 +1152,7 @@ async function battre() {
     if (av !== JSON.stringify([p.messages, p.taches, p.conges, p.dlc, p.factures])) cadre();
     if (change || Object.keys(p.stocks).length) P?.stocks?.();
     if (file().length) viderFile();
+    suivreCopie(p.tour);
     S.jour ||= auj(); const neuf = p.page && p.page !== VERSION && sessionStorage.getItem('sl2_page') !== p.page;
     if (neuf || S.jour !== auj()) {
       const a = document.activeElement;
@@ -1089,21 +1182,32 @@ function creerPeriode(cle) {
 
 function poserTheme(t) { memo.ecrire('theme', t); const s = t === 'sombre' || t !== 'clair' && matchMedia('(prefers-color-scheme:dark)').matches; document.documentElement.dataset.theme = s ? 'sombre' : 'clair'; $('meta[name=theme-color]').content = s ? '#161827' : '#ffffff' }
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => poserTheme(memo.lire('theme', 'auto')));
-async function quitter() { await POST('/deconnexion'); oublierMessages(true); S.moi = null; memo.ecrire('session', null); location.hash = ''; await demarrer() }
-async function refaireDemo() { await POST('/demo/reinitialiser'); memo.ecrire('ticket', null); memo.ecrire('session', null); location.hash = ''; await demarrer(); dire('Démonstration remise à jour') }
+async function quitter() {
+  if (!S.ligne) throw new Souci('Hors ligne : personne ne pourrait se reconnecter. Déconnectez-vous au retour du réseau.', 0, 'reseau');
+  await POST('/deconnexion'); oublierMessages(true); S.moi = null; memo.ecrire('session', null); oublierCopie(); location.hash = ''; await demarrer();
+}
+async function refaireDemo() { await POST('/demo/reinitialiser'); oublierCopie(); memo.ecrire('ticket', null); memo.ecrire('session', null); location.hash = ''; await demarrer(); dire('Démonstration remise à jour') }
 async function demarrer() {
-  fermerTout();
-  try { S.session = await api('GET', '/session', null, 9000); memo.ecrire('session', S.session.moi ? S.session : null) }
-  catch (e) {
+  fermerTout(); S.frais = false; const coupee = document.body.hasAttribute('data-coupure') && memo.lire('session'); document.body.removeAttribute('data-coupure');
+  try {
+    if (coupee) { surLigne(false); setTimeout(renouer); throw new Souci('Le serveur ne répond pas. Vérifiez la connexion.', 0, 'reseau') }
+    S.session = await api('GET', '/session', null, memo.lire('session') ? 5000 : 9000); memo.ecrire('session', S.session.moi ? S.session : null);
+    if (S.session.moi) await chargerCatalogue();
+    S.frais = true;
+  } catch (e) {
     S.session = memo.lire('session'); const c = memo.lire('cat');
-    if (!S.session || !c) { $('#vue').innerHTML = enHtml(vide(e.message, h`<button class="btn p" data-a="_encore">Réessayer</button>`)); return }
+    if (!S.session || !c) { $('#vue').innerHTML = enHtml(vide(e.code === 'reseau' ? `${e.message} La page réessaie toute seule.` : e.message, h`<button class="btn p" data-a="_encore">Réessayer</button>`)); return }
     S.moi = S.session.moi; S.reg = S.session.reglages; poserCatalogue(c); bandeauLigne(); return router();
   }
-  S.moi = S.session.moi || null; S.reg = S.session.reglages || null;
-  if (!S.moi) { P = PAGES.porte; cadre(); document.title = S.session.magasin; return rendre() }
-  await chargerCatalogue(); bandeauLigne(); await router(); battre();
+  S.moi = S.session.moi || null; S.reg = S.session.reglages || null; S.perime = false;
+  if (!S.moi) { oublierCopie(); P = PAGES.porte; cadre(); document.title = S.session.magasin; return rendre() }
+  if (memo.lire('copie')?.qui !== quiSuisJe()) { await oublierCopie(); memo.ecrire('copie', { qui: quiSuisJe() }) }
+  bandeauLigne(); await router(); battre();
 }
 COMMUNES._encore = () => demarrer();
+
+const chargerNuage = async () => { }, suivreNuage = () => { }, montreNuage = () => S.moi.role === 'gerant', actionsNuage = {};
+const carteNuage = () => h`<section class="carte"><h2>Copies hors du magasin</h2>${h`<p class="gris">Chaque jour et à chaque clôture, une copie part toute seule sur votre Google Drive. Si la machine du magasin tombe en panne ou disparaît, vous reprenez tout sur une autre. Les copies sont chiffrées : Google ne peut pas les lire.</p>`}<p class="gris petit" style="margin-top:10px">Pas dans cette démonstration : tout y est inventé.</p></section>`;
 
 {
   let mode = 'ouvrir';
@@ -1721,7 +1825,7 @@ let nouvelleReparation, planifier;
   const versRdv = y => ({ ...y, lieu: y.lieu || (mobile() ? 'domicile' : 'atelier'), rdv_jour: y.rdv_le?.slice(0, 10), rdv_heure: y.rdv_le && hm(y.rdv_le), rdv_min: DUREES.includes(y.rdv_min) ? y.rdv_min : 60 });
   const direRdv = (n, t) => n.chevauche ? dire(`${t}. Attention, un autre rendez-vous à ${n.chevauche.heure} (${n.chevauche.client})`, 'al') : dire(t);
   nouvelleReparation = async (init = {}) => {
-    if (!solo()) gens = (await GET('/utilisateurs')).filter(g => g.actif);
+    if (!solo()) gens = (await GET('/utilisateurs?court=1')).filter(g => g.actif);
     formulaire({ titre: mobile() ? 'Nouvelle intervention' : 'Nouveau dépôt', sous: init.devis_id ? 'Le contenu du devis accepté est repris.' : '', taille: 'l', champs: champsRep(true), v: versRdv(init), valider: 'Enregistrer', async envoyer(v) { const n = await POST('/reparations', { ...v, ...rdvDe(v), devis_id: init.devis_id }); direRdv(n, chez(v) ? 'Intervention enregistrée' : 'Dépôt enregistré'); aller('atelier', n.id) } });
   };
   planifier = (y, fini) => formulaire({ titre: 'Rendez-vous', sous: `${y.appareil} ${y.modele}, ${y.client_prenom} ${y.client_nom}`, champs: champsRdv().map(c => ({ ...c, si: null })), v: versRdv(y), async envoyer(v) { const n = await POST('/reparations', { ...y, lignes: undefined, devis: undefined, suivi: undefined, lieu: 'domicile', ...rdvDe({ ...v, lieu: 'domicile' }) }); direRdv(n, v.rdv_jour ? 'Rendez-vous noté' : 'Rendez-vous retiré'); await fini() } });
@@ -1751,7 +1855,7 @@ let nouvelleReparation, planifier;
   const enregistrer = plus => POST('/reparations', { ...x, lignes: undefined, devis: undefined, suivi: undefined, ...plus });
   page('atelier', {
     nom: 'Réparations', titre: () => mobile() ? 'Interventions' : 'Réparations', icone: 'atelier', groupe: 'magasin', module: 'atelier', droits: ['atelier'],
-    async charger([id]) { x = null; if (id) x = await GET('/reparations/' + id); else r = await GET('/reparations' + params({ q, tout: vue === 'tout' ? 1 : null })); if (id && !solo()) gens = (await GET('/utilisateurs')).filter(g => g.actif) },
+    async charger([id]) { x = null; if (id) x = await GET('/reparations/' + id); else r = await GET('/reparations' + params({ q, tout: vue === 'tout' ? 1 : null })); if (id && !solo()) gens = (await GET('/utilisateurs?court=1')).filter(g => g.actif) },
     vue: () => x ? fiche() : h`<div class="entete"><h1>${PAGES.atelier.titre()}</h1><button class="btn p" data-a="nouvelle">${ico('plus')}${mobile() ? 'Nouvelle intervention' : 'Nouveau dépôt'}</button></div><div class="outils">${recherche('q', q, 'Client, appareil, n° ou série')}<div class="puces">${puce('ouverts', 'En cours', vue === 'ouverts' && !moi)}${solo() ? '' : puce('moi', 'Les miennes', moi)}${puce('tout', 'Historique', vue === 'tout')}</div></div>${zone('liste')}`,
     zones: {
       liste() {
@@ -1836,7 +1940,7 @@ async function ouvrirProduit(id) {
   const w = ouvrir({
     titre: () => p().nom, sous: () => [p().marque, rayon(p().rayon_id).nom, p().actif ? null : 'archivé'].filter(Boolean).join(' · '), taille: 'l',
     corps: () => { const x = p(), e = etatStock(x), m = tauxMarge(x), v = f.ventes || [], v28 = somme(v.filter(y => y.jour >= plusJ(auj(), -27)), y => y.qte);
-      return h`${onglets([['fiche', 'Fiche'], module_('dlc') && x.suivi_dlc && ['lots', `Dates (${f.lots.length})`], st && ['mouvements', 'Mouvements'], px && f.ventes && ['ventes', 'Ventes et prix']], o)}${o === 'fiche' ? h`${!px ? '' : h`<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Prix de vente</span><b>${eur(x.prix_c)}${parUnite(x.unite)}</b><em>TVA ${tvaTxt(x.tva)}${prixMesure(x) && `, ${prixMesure(x)}`}</em></div>${x.cout_c != null ? h`<div class="kpi"><span>Prix d'achat</span><b>${eur(x.cout_c)}</b><em>${m == null ? 'hors TVA' : `marge ${m} %`}</em></div>` : ''}${st ? h`<div class="kpi"><span>En stock</span><b class="${e?.[1] || ''}">${qte(x.stock, x.unite)}</b><em>${e ? e[0] : ''}${x.stock_min ? ` alerte sous ${qte(x.stock_min, x.unite)}` : ''}</em></div>` : ''}${f.ventes ? h`<div class="kpi"><span>Vendu en 28 jours</span><b>${qte(v28, x.unite)}</b><em>${v28 > 0 && st && x.stock > 0 ? `stock pour ${nb(Math.round(x.stock * 28 / v28))} jours` : ''}</em></div>` : ''}</div>`}
+      return h`${onglets([['fiche', 'Fiche'], module_('dlc') && x.suivi_dlc && ['lots', `Dates (${f.lots.length})`], st && f.mouvements && ['mouvements', 'Mouvements'], px && f.ventes && ['ventes', 'Ventes et prix']], o)}${o === 'fiche' ? h`${!px ? '' : h`<div class="kpis" style="margin-bottom:14px"><div class="kpi"><span>Prix de vente</span><b>${eur(x.prix_c)}${parUnite(x.unite)}</b><em>TVA ${tvaTxt(x.tva)}${prixMesure(x) && `, ${prixMesure(x)}`}</em></div>${x.cout_c != null ? h`<div class="kpi"><span>Prix d'achat</span><b>${eur(x.cout_c)}</b><em>${m == null ? 'hors TVA' : `marge ${m} %`}</em></div>` : ''}${st ? h`<div class="kpi"><span>En stock</span><b class="${e?.[1] || ''}">${qte(x.stock, x.unite)}</b><em>${e ? e[0] : ''}${x.stock_min ? ` alerte sous ${qte(x.stock_min, x.unite)}` : ''}</em></div>` : ''}${f.ventes ? h`<div class="kpi"><span>Vendu en 28 jours</span><b>${qte(v28, x.unite)}</b><em>${v28 > 0 && st && x.stock > 0 ? `stock pour ${nb(Math.round(x.stock * 28 / v28))} jours` : ''}</em></div>` : ''}</div>`}
         ${[alimentaire() && !px && ['Prochaine date', f.lots.length ? `${maj(jourC(f.lots[0].dlc))}, ${dansJ(f.lots[0].dlc)}` : x.suivi_dlc ? 'Aucune' : 'Pas de date à suivre'], alimentaire() && ['Bloc', blocs().filter(b => dansBloc(x, b.id)).map(b => b.nom).join(', ')], ['Contenu net', contenuTxt(x)], ['Code-barres', x.code], ['PLU balance', x.plu], ['Fournisseur', fourn(x.fournisseur_id)?.nom], st && ['Colis', x.colis > 1000 ? `par ${qte(x.colis, x.unite)}` : null], alimentaire() && ['Contient', Object.entries(x.allergenes).filter(([, v]) => v === 'oui').map(([k]) => ALLERGENES[k]).join(', ')], alimentaire() && ['Traces de', Object.entries(x.allergenes).filter(([, v]) => v === 'traces').map(([k]) => ALLERGENES[k]).join(', ')]].filter(y => y && y[1]).map(([a, b]) => h`<div class="ligne" style="padding:8px 0"><span class="gris" style="width:120px;flex:none">${a}</span><span class="x">${b}</span></div>`)}`
         : o === 'lots' ? h`${f.lots.length ? f.lots.map(l => h`<div class="ligne"><span class="x"><b>${maj(jourC(l.dlc))}</b><span>${st ? qte(l.qte, x.unite) : maj(dansJ(l.dlc))}</span></span>${etatDlc(l.dlc) ? etat(...etatDlc(l.dlc)) : ''}</div>`) : vide('Aucune date enregistrée.')}`
         : o === 'mouvements' ? h`<table><tbody>${f.mouvements.map(m => h`<tr><td>${TYPES_MV[m.type] || m.type}<span class="sous">${[quand(m.le), m.prenom, m.note].filter(Boolean).join(' · ')}</span></td><td class="num ${m.qte < 0 ? 'da' : 'ok'}">${signe(m.qte, q => qte(q, x.unite))}</td><td class="num gris">${qte(m.stock_apres, x.unite)}</td></tr>`)}</tbody></table>${f.mouvements.length ? '' : vide('Aucun mouvement.')}`
@@ -2228,7 +2332,7 @@ const papierPlanning = p => { const jours = Array.from({ length: 7 }, (_, i) => 
     async envoyer(v) { await POST('/taches', { ...v, id: x?.id }); dire('Tâche enregistrée'); await rafraichir(); battre() }
   });
   page('taches', {
-    nom: 'Tâches', icone: 'taches', etroit: 1, groupe: 'equipe', module: 'taches', pastille: () => S.pouls.taches, async charger() { [t, gens] = await Promise.all([GET('/taches' + params({ jour })), GET('/utilisateurs')]); gens = gens.filter(g => g.actif) }, quitter() { jour = auj() },
+    nom: 'Tâches', icone: 'taches', etroit: 1, groupe: 'equipe', module: 'taches', pastille: () => S.pouls.taches, async charger() { [t, gens] = await Promise.all([GET('/taches' + params({ jour })), GET('/utilisateurs?court=1')]); gens = gens.filter(g => g.actif) }, quitter() { jour = auj() },
     vue() {
       const l = t.taches, f = l.filter(x => x.fait_le).length, moi = l.filter(x => x.assigne_a === S.moi.id), eq = l.filter(x => !x.assigne_a), autres = l.filter(x => x.assigne_a && x.assigne_a !== S.moi.id);
       const bloc = (n, x) => x.length ? h`<section class="carte"><h2>${n}<span class="gris" style="font-weight:450">${x.filter(y => y.fait_le).length} sur ${x.length}</span></h2>${x.map(y => peut('vie') ? h`<div style="display:flex;align-items:center"><div style="flex:1;min-width:0">${ligneTache(y)}</div><button class="btn n ic" data-a="editer" data-id="${y.id}" aria-label="Modifier ${y.titre}">${ico('crayon', 's')}</button></div>` : ligneTache(y))}</section>` : '';
@@ -2245,7 +2349,7 @@ const papierPlanning = p => { const jours = Array.from({ length: 7 }, (_, i) => 
     vue: () => h`<div class="entete"><h1>Messages</h1>${peut('vie') ? h`<button class="btn p" data-a="ecrire">${ico('plus')}Écrire à l'équipe</button>` : ''}</div><div class="pile">${m.messages.map(x => h`<article class="carte" style="${x.lu_le ? '' : 'border-color:var(--accent)'}"><h2>${x.titre}${x.important ? etat('Important', 'al') : ''}${x.lu_le ? '' : etat('Nouveau', 'ac')}</h2><p style="white-space:pre-line;max-width:65ch">${x.texte}</p><div class="rang" style="margin-top:12px"><span class="gris petit" style="margin-right:auto">${x.auteur || 'Ancien collègue'}, ${quand(x.le)}${x.expire_le ? `, affiché jusqu'au ${jourC(x.expire_le)}` : ''}</span>${x.lecteurs ? h`<button class="btn s n" data-a="lecteurs" data-id="${x.id}">Lu par ${x.lecteurs.length} sur ${m.equipe}</button><button class="btn s n d" style="border-color:transparent" data-a="oter" data-id="${x.id}" data-sur="Confirmer">Retirer</button>` : ''}${x.lu_le ? '' : h`<button class="btn s p" data-a="lu" data-id="${x.id}">${ico('ok', 's')}J'ai lu</button>`}</div></article>`)}${m.messages.length ? '' : h`<div class="carte">${vide(peut('vie') ? "Aucun message. Écrivez à toute l'équipe : chacun le voit en ouvrant sa session." : 'Aucun message.')}</div>`}</div>`,
     actions: {
       async lu(d) { await POST(`/messages/${d.id}/lu`); await rafraichir(); battre() }, async oter(d) { await DEL('/messages/' + d.id); dire('Message retiré'); await rafraichir(); battre() },
-      async lecteurs(d) { const x = m.messages.find(y => y.id === +d.id), g = (await GET('/utilisateurs')).filter(y => y.actif), non = g.filter(y => !x.lecteurs.includes(y.prenom)); ouvrir({ titre: 'Qui a lu', taille: 'xs', corps: () => h`<p><b>Lu :</b> ${x.lecteurs.join(', ') || 'personne'}</p><p style="margin-top:10px"><b>Pas encore :</b> ${non.map(y => y.prenom).join(', ') || 'tout le monde a lu'}</p>` }) },
+      async lecteurs(d) { const x = m.messages.find(y => y.id === +d.id), g = (await GET('/utilisateurs?court=1')).filter(y => y.actif), non = g.filter(y => !x.lecteurs.includes(y.prenom)); ouvrir({ titre: 'Qui a lu', taille: 'xs', corps: () => h`<p><b>Lu :</b> ${x.lecteurs.join(', ') || 'personne'}</p><p style="margin-top:10px"><b>Pas encore :</b> ${non.map(y => y.prenom).join(', ') || 'tout le monde a lu'}</p>` }) },
       ecrire: () => formulaire({ titre: "Écrire à l'équipe", valider: 'Envoyer', clavier: true, champs: [{ n: 'titre', l: 'Titre', o: 1, max: 120, auto: 1 }, { n: 'texte', l: 'Message', t: 'zone', o: 1, max: 4000 }, { n: 'expire_le', l: "Afficher jusqu'au", t: 'date', d: 2, aide: 'Facultatif' }, { n: 'important', l: 'Important', t: 'oui', aide: "Reste en haut tant qu'il n'est pas lu." }], async envoyer(v) { await POST('/messages', v); dire('Message envoyé'); await rafraichir() } })
     }
   });
@@ -2336,7 +2440,7 @@ const papierPlanning = p => { const jours = Array.from({ length: 7 }, (_, i) => 
   const L = (a, b) => h`<div class="ligne" style="align-items:baseline"><span class="gris" style="width:150px;flex:none">${a}</span><span class="x">${b}</span></div>`;
   const vueDonnees = () => { const g = S.moi.role === 'gerant', s = sys.sauvegardes, k = sys.copies, soucis = Object.values(sys.alerte).filter(Boolean); return h`<div class="cols"><div class="pile c6"><section class="carte"><h2>Sauvegardes</h2>${soucis.length ? h`<p class="note da" style="margin-bottom:12px">${ico('alerte')}<span>La dernière sauvegarde a échoué : ${soucis.join(', ')}</span></p>` : ''}
       ${L('Dans cette démo', 'Aucune copie : vos essais restent dans ce navigateur.')}${L('Dans un vrai magasin', 'Une copie chaque jour et à chaque clôture de caisse, gardée 14 jours. Avec un second disque, une copie complète y est aussi gardée 30 jours.')}
-      <p class="gris" style="margin:10px 0 12px">Le gérant peut aussi en télécharger une à tout moment pour la garder ailleurs : elle contient tout, documents du personnel compris.</p>${g ? h`<button class="btn p" data-a="sauver">${ico('telecharger')}Télécharger une sauvegarde</button>` : ''}</section>
+      <p class="gris" style="margin:10px 0 12px">Le gérant peut aussi en télécharger une à tout moment pour la garder ailleurs : elle contient tout, documents du personnel compris.</p>${g ? h`<button class="btn p" data-a="sauver">${ico('telecharger')}Télécharger une sauvegarde</button>` : ''}</section>${montreNuage() ? zone('nuage') : ''}
     ${!vend() ? '' : h`<section class="carte"><h2>Contrôle des tickets</h2><p class="gris" style="margin-bottom:12px">Chaque ticket est lié au précédent. Ce contrôle relit tout et signale le moindre ticket modifié ou supprimé.</p><button class="btn" data-a="controler">${ico('cadenas')}Contrôler les tickets</button></section>`}</div>
     <div class="pile c6">${!vend() ? '' : h`<section class="carte"><h2>Vie privée des clients</h2><p class="gris" style="margin-bottom:14px">Une fiche client se garde le temps utile, pas pour toujours. Au-delà, elle est à effacer : les tickets restent, sans le nom.</p><form data-a="conserver" class="rang" style="align-items:flex-end">${champ({ n: 'mois', l: 'Garder une fiche sans achat pendant', t: 'entier', s: 'mois' }, { mois: S.reg.clients_mois })}<button class="btn">Enregistrer</button></form><p class="gris petit" style="margin-top:4px">0 : pas de limite.</p>
       ${dorm.mois ? h`<div class="ligne" style="margin-top:10px;border-top:1px solid var(--trait)"><span class="x"><b>${dorm.n ? pl(dorm.n, 'fiche dépassée', 'fiches dépassées') : 'Aucune fiche dépassée'}</b><span>Sans achat depuis plus de ${pl(dorm.mois, 'mois', 'mois')}</span></span>${dorm.n ? h`<button class="btn d" data-a="purger" data-sur="Effacer pour toujours">Effacer</button>` : ''}</div>` : ''}
@@ -2348,13 +2452,13 @@ const papierPlanning = p => { const jours = Array.from({ length: 7 }, (_, i) => 
     <section class="carte"><h2>Bon à savoir</h2><p class="gris">StoreLine n'est pas une caisse enregistreuse certifiée pour l'horeca. Ses factures sont des PDF : entre entreprises, la loi belge demande en plus une facture électronique (Peppol), à envoyer avec un service prévu pour. Faites confirmer par votre comptable ce que votre activité demande. <a href="licences.txt" target="_blank" rel="noopener">Licences des logiciels libres utilisés</a></p></section></div>`;
   page('reglages', {
     nom: 'Réglages', icone: 'reglages', etroit: () => onglet !== 'donnees', groupe: 'gestion', droits: ['reglages'],
-    async charger([o]) { onglet = ONG.some(x => x[0] === o) && la(o) ? o : 'metier'; mm = S.reg.metier; tt = S.reg.taille; if (onglet === 'appareils') postes = await GET('/postes'); if (onglet === 'donnees') [sys, dorm] = await Promise.all([GET('/systeme'), GET('/vie-privee/dormants')]); if (onglet === 'journal') journal = await GET('/journal' + per.url()); if (onglet === 'apropos') sys = await GET('/systeme') },
+    async charger([o]) { onglet = ONG.some(x => x[0] === o) && la(o) ? o : 'metier'; mm = S.reg.metier; tt = S.reg.taille; if (onglet === 'appareils') postes = await GET('/postes'); if (onglet === 'donnees') { [sys, dorm] = await Promise.all([GET('/systeme'), GET('/vie-privee/dormants'), chargerNuage()]); queueMicrotask(suivreNuage) } if (onglet === 'journal') journal = await GET('/journal' + per.url()); if (onglet === 'apropos') sys = await GET('/systeme') },
     saisie() { const f = $('#vue form[data-a=garder]'); if (f) selonSi(f, F[onglet].champs()) },
     vue: () => (queueMicrotask(() => PAGES.reglages.saisie()), h`<div class="entete"><h1>Réglages</h1></div>${onglets(ONG.filter(([k]) => la(k)), onglet)}${onglet === 'metier' ? vueMetier() : onglet === 'appareils' ? vueAppareils() : onglet === 'donnees' ? vueDonnees() : onglet === 'journal' ? vueJournal() : onglet === 'apropos' ? vueApropos() : h`<form data-a="garder" class="carte"><h2 class="sr">${ONG.find(o => o[0] === onglet)[1]}</h2><div class="form">${F[onglet].champs().map(c => champ(c, F[onglet].v(S.reg)))}<div><button class="btn p">Enregistrer</button></div></div></form>`}`),
-    zones: { essentiel: vueEssentiel, logo: () => h`<div class="champ"><span>Votre logo</span><div class="rang">${S.session.logo ? h`<img class="monlogo" src="${LOGO}" alt="Votre logo">` : ''}<label class="btn">${ico('importer', 's')}${S.session.logo ? 'Changer' : 'Choisir une image'}<input type="file" class="sr" data-i="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>${S.session.logo ? h`<button type="button" class="btn n" data-a="sanslogo">Retirer</button>` : ''}</div><small>En haut de vos devis, de vos factures et du menu.</small></div>` },
+    zones: { essentiel: vueEssentiel, nuage: carteNuage, logo: () => h`<div class="champ"><span>Votre logo</span><div class="rang">${S.session.logo ? h`<img class="monlogo" src="${LOGO}" alt="Votre logo">` : ''}<label class="btn">${ico('importer', 's')}${S.session.logo ? 'Changer' : 'Choisir une image'}<input type="file" class="sr" data-i="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>${S.session.logo ? h`<button type="button" class="btn n" data-a="sanslogo">Retirer</button>` : ''}</div><small>En haut de vos devis, de vos factures et du menu.</small></div>` },
     saisies: { ...per.saisies, mm: v => { mm = v; rendre('essentiel') }, tt: v => { tt = v; rendre('essentiel') }, async logo(v, el) { if (!el.files[0]) return; await poserLogo(await enJpeg(el.files[0])); dire('Logo enregistré') }, async module(v, el) { const k = el.dataset.k; try { await garder({ modules: v ? [...S.reg.modules, k] : S.reg.modules.filter(m => m !== k) }, `${S.session.modules[k].nom} : ${v ? 'allumé' : 'éteint'}`) } finally { await toutRelire() } } },
     actions: {
-      ...per.actions, onglet: d => aller('reglages', d.v), async garder(f) { const v = valeurs(f, F[onglet].champs()); if (Object.values(v).some(Number.isNaN)) throw new Souci('Un nombre est illisible.'); await garder(F[onglet].o(v)); cadre(); rendre() },
+      ...per.actions, ...actionsNuage, onglet: d => aller('reglages', d.v), async garder(f) { const v = valeurs(f, F[onglet].champs()); if (Object.values(v).some(Number.isNaN)) throw new Souci('Un nombre est illisible.'); await garder(F[onglet].o(v)); cadre(); rendre() },
       async essentiel() { await POST('/metier', { metier: mm, taille: tt }); await toutRelire(); dire('Le menu est adapté à votre activité') }, async sanslogo() { await poserLogo(null); dire('Logo retiré') },
       declarer: () => formulaire({ titre: 'Déclarer cet appareil', taille: 'xs', clavier: true, champs: [{ n: 'nom', l: "Nom de l'appareil", o: 1, max: 60, p: 'Tablette caisse 1', auto: 1 }], async envoyer(v) { await POST('/postes', v); S.session = await GET('/session'); await rafraichir(); dire('Appareil déclaré') } }), async retirer(d) { await DEL('/postes/' + d.id); dire('Appareil retiré'); if (S.session.poste?.id === +d.id) return demarrer(); await rafraichir() },
       async conserver(f) { const n = lire(f.elements.mois.value, 1); if (!Number.isInteger(n) || n < 0 || n > 120) throw new Souci('Indiquez un nombre de mois entre 0 et 120.'); await garder({ clients_mois: n }); await rafraichir() }, async purger() { const r = await POST('/vie-privee/dormants/effacer'); dire(`${pl(r.n, 'fiche effacée', 'fiches effacées')}`); await rafraichir() },
@@ -2404,6 +2508,7 @@ const papierPlanning = p => { const jours = Array.from({ length: 7 }, (_, i) => 
         ['Mot de passe ou code oublié', [S.moi.role === 'gerant' ? !solo() && "Pour un membre de l'équipe : sa fiche dans Personnel, Accès, puis un nouveau code ou mot de passe." : 'Demandez-en un nouveau au gérant : personne ne peut relire l\'ancien.', S.moi.role === 'gerant' ? "Pour vous-même : la commande de secours est décrite dans le guide d'installation. Elle se lance sur le serveur." : 'Pour le changer vous-même, touchez votre nom en bas du menu, ou Plus puis « Mon compte » sur téléphone.'].filter(Boolean)],
       ]],
       ['Les appareils', [
+        GARDER && ['Consulter sans connexion', ["Clients, " + [module_('devis') && 'devis', module_('factures') && 'factures', module_('atelier') && 'réparations', module_('dlc') && 'dates'].filter(Boolean).join(', ') + " et pages déjà ouvertes restent lisibles quand le serveur ne répond pas. Le bandeau du haut dit de quand datent les données.", 'Enregistrer attend le retour du réseau : la page se remet à jour toute seule.', "Un VPN peut couper l'accès au serveur : si la page reste hors ligne, coupez-le et regardez.", 'Protégez votre appareil par un code. Pour ne rien y garder : votre nom, Mon compte, « Ne rien garder ici ».']],
         ["Installer l'application", ['iPhone ou iPad : dans Safari, Partager, puis « Sur l\'écran d\'accueil ».', 'Android : menu du navigateur, « Ajouter à l\'écran d\'accueil ».', 'Ordinateur : dans Chrome ou Edge, l\'icône d\'installation dans la barre d\'adresse.']],
         (c || module_('inventaire') || module_('dlc')) && ['Brancher une douchette', ['Une douchette USB ou Bluetooth réglée en mode clavier fonctionne sans rien installer.', "Elle doit envoyer « Entrée » après le code : c'est le réglage d'usine de la plupart des modèles."]],
         peut('caisse', 'stock', 'dlc', 'pertes', 'inventaire', 'produits') && ["Scanner avec l'appareil photo", ["L'appareil photo ne s'ouvre que sur une adresse sécurisée, qui commence par https.", 'Tenez le code bien à plat, à 10 ou 15 cm, avec de la lumière.']],

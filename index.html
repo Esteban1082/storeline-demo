@@ -67,7 +67,8 @@ a{color:var(--accent)}
 #bas{display:none}
 #vue{overflow-y:auto;min-width:0;padding:22px 26px calc(40px + env(safe-area-inset-bottom));overscroll-behavior:contain;scrollbar-gutter:stable}
 .corps{max-width:1240px;margin:0 auto}
-.corps.etroit>*,.lim{max-width:860px}  #coupure{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:60;background:var(--al-d);color:var(--al);padding:7px 14px;border-radius:20px;font-weight:620;font-size:13.5px;box-shadow:var(--ombre);display:flex;gap:8px;align-items:center;white-space:nowrap}
+.corps.etroit>*,.lim{max-width:860px}  #coupure{order:-1;flex:none;background:var(--al-d);color:var(--al);padding:max(6px,env(safe-area-inset-top)) 14px 6px;font-weight:620;font-size:13.5px;line-height:1.35;display:flex;gap:8px;align-items:center;justify-content:center;text-align:center}
+@media screen{body:has(#coupure:not([hidden])){display:flex;flex-direction:column}body:has(#coupure:not([hidden]))>#app{flex:1;height:auto;min-height:0}}
 
 .entete{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:18px;min-height:var(--h)}
 .entete h1{font-size:25px;font-weight:720;letter-spacing:-.02em;line-height:1.15;margin-right:auto;text-wrap:balance}
@@ -126,6 +127,8 @@ button.ligne:hover b,a.ligne:hover b{color:var(--accent)}
 .vide{padding:26px 14px;text-align:center;color:var(--gris)}
 .vide .btn{margin-top:12px}.vide .btn:not(.p){color:var(--encre)}
 .note{background:var(--creux);border-radius:10px;padding:11px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.cle{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:4px 16px;background:var(--creux);border-radius:12px;padding:16px;font:620 22px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em;user-select:all;-webkit-user-select:all}.cle.seul{display:block;text-align:center;font-size:27px;margin:10px 0 4px}
+.etapes{margin:0 0 14px;padding-left:22px;display:grid;gap:12px}
 .note.al{background:var(--al-d)}.note.da{background:var(--da-d)}.note.ok{background:var(--ok-d)}
 .etat{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:12px;font-size:13px;font-weight:620;background:var(--creux);color:var(--gris);white-space:nowrap}
 .etat.ok{background:var(--ok-d);color:var(--ok)}.etat.al{background:var(--al-d);color:var(--al)}.etat.da{background:var(--da-d);color:var(--da)}.etat.ac{background:var(--doux);color:var(--accent)}
@@ -395,7 +398,7 @@ body{overflow:auto;height:auto;min-height:100%}
 <li><b>Essayez pour de vrai.</b> Vendez, comptez, modifiez, supprimez : rien ne peut casser.</li>
 <li><b>Tout reste sur cet appareil.</b> Rien n'est envoyé. Une autre personne, ou un autre appareil, a sa propre démo.</li>
 </ul>
-<footer>Version du 27/12/2026 15:36. © 2026 StoreLine, tous droits réservés. <a href="licences.txt">Logiciels libres utilisés</a></footer>
+<footer>Version du 27/12/2026 20:13. © 2026 StoreLine, tous droits réservés. <a href="confidentialite.html">Confidentialité</a>. <a href="licences.txt">Logiciels libres utilisés</a></footer>
 </div></main></div>
 <script>
 const $ = (s, r = document) => r.querySelector(s), DEMOS = [
